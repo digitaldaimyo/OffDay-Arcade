@@ -24,4 +24,18 @@ Optional metadata: poster, logo, tagline, accent, tags, trailers (list of object
 
 Use Settings → Pages → Source: GitHub Actions. Pushes to main validate and publish; pull requests validate without deploying. No generated site files should be committed.
 
-The initial two games are preserved verbatim; their promotional videos and poster frames can be added at the paths specified in their metadata. No third-party license for game code is implied by this public repository.
+## Arcade integration contract
+
+- Keep each game under `games/<slug>/` with its own metadata and local runtime files. Do not link out to a separate game deployment.
+- Place an accessible, same-tab **Back to Arcade** link on the main menu. For a root-level game entry, use `<a data-arcade-exit href="../../index.html#arcade">Back to Arcade</a>` (adjust the relative path for deeper entry files). The builder checks for this source marker; visual and runtime checks are still required. Preserve in-game quit-to-menu behavior.
+- Prefer single-player modes and game-specific local records. Keep existing namespaced save keys to preserve compatible progress on the same origin. Do not clear unrelated storage, add authentication, or require a game backend. GitHub Pages cannot accept writes to a shared score file; a future public leaderboard would require a separate write service.
+- Keep external dependencies limited to intentional runtime libraries and assets. The current games use CDN-hosted Three.js and Google Fonts, so initial loads need internet access.
+- Before publishing, test game launch, main-menu exit, pause/quit-to-menu, save persistence, and narrow mobile layouts. Optional media may be added later.
+
+## Integrated games
+
+- **Baja Grand Prix:** local career progress, personal best times and ghost recordings (`bajaGP_v1`, `bajaGP_ghost_*`).
+- **Carrier Strike:** single-player campaign and skirmish; local campaign stars and preferences (`cs-camp`, `cs-opt`).
+- **DiceDrop:** imported from [DiceDrop](https://github.com/digitaldaimyo/DiceDrop/tree/8ef2bf83c6c54a2af26c06f6609e9998ed6000bc), with campaign progress, personal level scores, Endless Climb and deterministic local Daily Challenge (`dicedrop.v1`). Only the runtime is imported, not its standalone deployment workflow or roadmap. The standalone repository remains unchanged.
+
+No third-party license for game code is implied by this public repository.

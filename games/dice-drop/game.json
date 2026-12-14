@@ -1,0 +1,18 @@
+{
+  "title": "DiceDrop",
+  "genre": "Puzzle",
+  "tagline": "Roll. Drop. Match. Burst!",
+  "description": "Build a powerful dice loadout, match values, clear puzzles and bosses across 20 chapters, and chase personal bests in Endless Climb and the Daily Challenge.",
+  "tags": [
+    "Puzzle RPG",
+    "Campaign",
+    "Daily Challenge",
+    "3D",
+    "Touch"
+  ],
+  "status": "Playable",
+  "accent": "#ff9f1c",
+  "entry": "index.html",
+  "poster": "media/poster.webp",
+  "trailers": []
+}

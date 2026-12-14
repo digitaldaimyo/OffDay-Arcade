@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import json
+import os
 import re
 import shutil
 from urllib.parse import urlsplit
@@ -64,8 +65,14 @@ def load_games():
         for field in ("title", "genre", "description", "status", "entry"):
             if not isinstance(data.get(field), str) or not data[field].strip():
                 raise ValueError(f"{folder.name}: missing {field}")
-        if not local_file(folder, data["entry"]).is_file():
+        entry = local_file(folder, data["entry"])
+        if not entry.is_file():
             raise ValueError(f"{folder.name}: missing entry")
+        # Require a same-tab arcade exit, including for dynamically rendered menus.
+        return_path = Path(os.path.relpath(ROOT / "index.html", entry.parent)).as_posix() + "#arcade"
+        exit_marker = f'data-arcade-exit href="{return_path}"'
+        if exit_marker not in entry.read_text(encoding="utf-8"):
+            raise ValueError(f"{folder.name}: missing arcade exit ({exit_marker})")
         accent = data.get("accent", "#ffbe60")
         if not isinstance(accent, str) or not HEX.fullmatch(accent):
             raise ValueError(f"{folder.name}: invalid accent")
