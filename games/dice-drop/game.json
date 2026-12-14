@@ -14,5 +14,12 @@
   "accent": "#ff9f1c",
   "entry": "index.html",
   "poster": "media/poster.webp",
-  "trailers": []
+  "trailers": [
+    {
+      "src": "media/trailer.mp4",
+      "title": "Roll. Drop. Match. Burst!",
+      "orientation": "portrait",
+      "duration": 20
+    }
+  ]
 }
