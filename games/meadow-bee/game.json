@@ -1,0 +1,26 @@
+{
+  "title": "Meadow Bee",
+  "genre": "Simulation",
+  "tagline": "Ten little lives. One cozy valley.",
+  "description": "Explore a gentle low-poly valley as ten playable creatures, each with its own abilities, goals and discoveries. Gather nectar, leap across lily pads, tend gardens and build friendships as the meadow grows healthier.",
+  "tags": [
+    "Cozy",
+    "Exploration",
+    "3D",
+    "Creature sandbox",
+    "Touch",
+    "Keyboard"
+  ],
+  "status": "Playable",
+  "accent": "#ffc93c",
+  "entry": "index.html",
+  "poster": "media/poster.webp",
+  "trailers": [
+    {
+      "src": "media/trailer.mp4",
+      "title": "Ten Little Lives",
+      "orientation": "portrait",
+      "duration": 16
+    }
+  ]
+}

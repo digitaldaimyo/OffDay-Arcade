@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Meadow Bee</title>
+<meta name="claude:search" content="A cozy 3D meadow game for phones where you switch between creatures living in one sunny valley. As the bee you fly, sip nectar and make honey with worker bees; as the frog you hop across lily pads, leap, swim, catch bugs with your tongue and croak with a chorus at dusk. Low-poly pastel world with day and night, light goals and hidden places to discover, like a gentle creature sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--honey:#ffc93c;--leaf:#6cc35a;--ink:#4a2e12;--card:rgba(255,250,236,.93);--water:#4fb8f0;--sh:0 4px 0 rgba(74,46,18,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cdeeff;color:var(--ink);font:16px/1.4 Fredoka,ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.hud,.pad button,#joy{touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.hide{display:none!important}
+.av{display:inline-block;width:30px;height:30px;border-radius:50%;flex:none}
+.av-bee{background:radial-gradient(circle at 30% 40%,#2a1f18 0 7%,transparent 8%),radial-gradient(circle at 58% 40%,#2a1f18 0 7%,transparent 8%),repeating-linear-gradient(90deg,#ffcf3a 0 7px,#3a2a1a 7px 11px)}
+.av-frog{background:radial-gradient(circle at 30% 30%,#1f1a17 0 7%,#fff 8% 17%,transparent 18%),radial-gradient(circle at 70% 30%,#1f1a17 0 7%,#fff 8% 17%,transparent 18%),radial-gradient(circle at 50% 70%,#eef6c8 0 25%,#7ccf5d 26%)}
+.av-fly{background:radial-gradient(ellipse 30% 38% at 28% 38%,#9fb6ff 0 60%,transparent 62%),radial-gradient(ellipse 30% 38% at 72% 38%,#9fb6ff 0 60%,transparent 62%),radial-gradient(ellipse 24% 26% at 32% 72%,#ff9ccc 0 60%,transparent 62%),radial-gradient(ellipse 24% 26% at 68% 72%,#ff9ccc 0 60%,transparent 62%),linear-gradient(90deg,transparent 46%,#4a3560 46% 54%,transparent 54%),#eef3ff}
+.av-ffly{background:radial-gradient(circle at 50% 70%,#efffb0 0 16%,#d8ff6a 17% 24%,transparent 34%),radial-gradient(circle at 36% 34%,#fff 0 8%,transparent 9%),radial-gradient(circle at 64% 34%,#fff 0 8%,transparent 9%),#3b3f6b}
+.av-fish{background:radial-gradient(circle at 30% 42%,#1f1a17 0 7%,#fff 8% 15%,transparent 16%),radial-gradient(ellipse 45% 38% at 42% 50%,#ff8a4c 0 96%,transparent 100%),radial-gradient(ellipse 22% 34% at 86% 50%,#ffb27a 0 90%,transparent 100%),#cdeeff}
+.av-snail{background:radial-gradient(circle at 60% 45%,#f2b77e 0 10%,#d98a5f 11% 20%,#f2b77e 21% 30%,#d98a5f 31% 40%,transparent 41%),radial-gradient(ellipse 45% 16% at 48% 78%,#f2d4c8 0 95%,transparent 100%),radial-gradient(circle at 22% 44%,#1f1a17 0 5%,#fff 6% 11%,transparent 12%),#e3f3d6}
+.av-sparrow{background:radial-gradient(circle at 34% 40%,#1f1a17 0 6%,transparent 7%),radial-gradient(ellipse 14% 9% at 14% 50%,#ffb347 0 90%,transparent 100%),radial-gradient(ellipse 34% 26% at 48% 64%,#f5e6cc 0 95%,transparent 100%),radial-gradient(circle at 50% 50%,#a8774f 0 44%,transparent 45%),#dcefff}
+.av-mole{background:radial-gradient(circle at 50% 62%,#ffb3c1 0 9%,transparent 10%),radial-gradient(ellipse 12% 6% at 36% 46%,#1f1a17 0 90%,transparent 100%),radial-gradient(ellipse 12% 6% at 64% 46%,#1f1a17 0 90%,transparent 100%),radial-gradient(ellipse 16% 10% at 22% 82%,#ffb3c1 0 90%,transparent 100%),radial-gradient(ellipse 16% 10% at 78% 82%,#ffb3c1 0 90%,transparent 100%),radial-gradient(circle at 50% 55%,#7d6a7d 0 42%,transparent 43%),#d9c3a5}
+.av-rabbit{background:radial-gradient(ellipse 9% 26% at 38% 22%,#ffb3c1 0 60%,#f4ede4 62% 95%,transparent 100%),radial-gradient(ellipse 9% 26% at 62% 22%,#ffb3c1 0 60%,#f4ede4 62% 95%,transparent 100%),radial-gradient(circle at 40% 56%,#1f1a17 0 5%,transparent 6%),radial-gradient(circle at 60% 56%,#1f1a17 0 5%,transparent 6%),radial-gradient(circle at 50% 66%,#ffb3c1 0 5%,transparent 6%),radial-gradient(circle at 50% 62%,#f4ede4 0 32%,transparent 33%),#cfe9c4}
+.av-squirrel{background:radial-gradient(ellipse 22% 40% at 76% 46%,#c06d32 0 90%,transparent 100%),radial-gradient(circle at 38% 46%,#1f1a17 0 5%,transparent 6%),radial-gradient(circle at 30% 60%,#f6e3c6 0 12%,transparent 13%),radial-gradient(circle at 42% 55%,#d9833f 0 30%,transparent 31%),#e6f2d8}
+.av-more{background:radial-gradient(circle,#fff 0 18%,transparent 19%),#e6dccb}
+.av-cat{background:radial-gradient(circle at 20% 55%,#9bd66e 0 18%,transparent 19%),radial-gradient(circle at 45% 50%,#86d16a 0 20%,transparent 21%),radial-gradient(circle at 72% 45%,#74c45e 0 22%,transparent 23%),#e7f2d9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 4px;padding:4px;border-radius:16px;background:rgba(74,46,18,.08)}
+.tabs button{border:0;border-radius:12px;background:none;min-height:40px;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 2px 0 rgba(74,46,18,.15)}
+.lead{font-size:15px!important;margin:10px 0!important}
+.plist.flist li{grid-template-columns:auto minmax(0,1fr)}
+.flist .pair{display:flex;align-items:center;gap:2px}
+.flist .pair .av{width:30px;height:30px}
+.flist .pair em{font-style:normal;font-weight:700;opacity:.6;font-size:14px}
+.flist li.no .av{filter:grayscale(1) opacity(.45)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:0 0 8px;padding:8px 14px;border:0;border-radius:14px;background:rgba(74,46,18,.06);text-align:left;font-weight:600;font-size:16px}
+.opt small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.opt i{flex:none;width:46px;height:28px;border-radius:14px;background:rgba(74,46,18,.25);position:relative;transition:background .2s}
+.opt i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.opt[aria-pressed=true] i{background:var(--leaf)}
+.opt[aria-pressed=true] i::after{transform:translateX(18px)}
+.opt.vol input{flex:1;max-width:60%;accent-color:#e9a412;touch-action:manipulation}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(74,46,18,.06)}
+.seg button{border:0;border-radius:11px;background:none;min-height:44px;font-weight:600}
+.seg button[aria-checked=true]{background:#fff;box-shadow:0 2px 0 rgba(74,46,18,.15)}
+.note{font-size:13px!important;opacity:.75;margin:6px 2px 4px!important}
+.go.sec.danger{margin-bottom:4px;background:#ffd9cf;box-shadow:0 5px 0 #e5a898;font-size:18px}
+.go.sec.danger.arm{background:#ff8f78;color:#fff;box-shadow:0 5px 0 #c9604b}
+.opt:focus-visible,.tabs button:focus-visible,.seg button:focus-visible,.go:focus-visible,.cre:focus-visible{outline:3px solid #e9a412;outline-offset:2px}
+body.big #stats,body.big #toast,body.big #disc{zoom:1.2}
+body.big #kbd{zoom:1.15}
+body.big .ov .card{zoom:1.12;max-height:calc((100vh - 40px)/1.12);max-height:calc((100dvh - 40px)/1.12)}
+body.big .pad button span{font-size:1.15em}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body data-c="bee">
+<canvas id="c"></canvas>
+<div id="under"></div>
+
+<style>
+#under{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse 120% 55% at 50% -12%,rgba(210,255,250,.32),transparent 62%),repeating-linear-gradient(100deg,rgba(255,255,255,.045) 0 26px,transparent 26px 90px),linear-gradient(rgba(40,150,170,.12),rgba(10,60,90,.32));background-size:100% 100%,400px 100%,100% 100%;animation:caus 9s linear infinite}
+#under.on{opacity:1}
+@keyframes caus{to{background-position:0 0,400px 0,0 0}}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;font-size:18px;z-index:20;background:linear-gradient(#9fd8ff,#dff3ff 60%,#a8dc7d 60%)}
+#stats{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));padding:9px 12px;max-width:calc(100vw - 200px);font-weight:600;font-size:14px}
+#hud{display:grid;gap:7px}
+.row{display:flex;align-items:center;gap:7px}
+.row svg{width:18px;height:18px;flex:none}
+.pips{display:flex;gap:3px;flex-wrap:wrap;max-width:150px}
+.ico{width:18px;height:18px;flex:none;background:center/contain no-repeat}
+.ico-nec{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2c3 4 6 7 6 10.5a6 6 0 0 1-12 0C4 9 7 6 10 2z' fill='%23ffc93c' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ico-wat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2c3 4 6 7 6 10.5a6 6 0 0 1-12 0C4 9 7 6 10 2z' fill='%234fb8f0' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ico-hon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7h10l1 8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z' fill='%23f2a93b' stroke='%234a2e12' stroke-width='1.4'/%3E%3Crect x='4' y='4' width='12' height='3' rx='1.5' fill='%23c9792a' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ico-bug{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='12' rx='4' ry='5' fill='%233d3346'/%3E%3Cellipse cx='6' cy='7' rx='4' ry='2.4' fill='%23dff3ff' stroke='%234a2e12' stroke-width='1.2'/%3E%3Cellipse cx='14' cy='7' rx='4' ry='2.4' fill='%23dff3ff' stroke='%234a2e12' stroke-width='1.2'/%3E%3C/svg%3E")}
+.ico-pad{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3a7 7 0 1 0 7 7h-7z' fill='%235fae5a' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ico-up{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a2e12' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 15c3-9 11-9 14 0'/%3E%3Cpath d='M14 13l3 2 1-3'/%3E%3C/svg%3E")}
+.ico-leaf{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 18C3 13 4 5 10 2c6 3 7 11 0 16z' fill='%236fbf4f' stroke='%234a2e12' stroke-width='1.4'/%3E%3Cpath d='M10 5v11' stroke='%234a2e12' stroke-width='1.2'/%3E%3C/svg%3E")}
+.ico-fl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='%23ff9ecf' stroke='%234a2e12' stroke-width='1.1'%3E%3Ccircle cx='10' cy='5' r='3.2'/%3E%3Ccircle cx='15' cy='9' r='3.2'/%3E%3Ccircle cx='13' cy='15' r='3.2'/%3E%3Ccircle cx='7' cy='15' r='3.2'/%3E%3Ccircle cx='5' cy='9' r='3.2'/%3E%3C/g%3E%3Ccircle cx='10' cy='10.5' r='2.6' fill='%23ffd23a' stroke='%234a2e12' stroke-width='1.1'/%3E%3C/svg%3E")}
+.ico-ff{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='12' r='6' fill='%23d8ff6a' opacity='.5'/%3E%3Ccircle cx='10' cy='12' r='3.5' fill='%23c6ef4a' stroke='%234a2e12' stroke-width='1.2'/%3E%3Ccircle cx='10' cy='6' r='2.6' fill='%233b3f6b'/%3E%3C/svg%3E")}
+.ico-moon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M13 3a7 7 0 1 0 4 12A6 6 0 0 1 13 3z' fill='%23d9d2ff' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ico-spot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='14' rx='8' ry='3.5' fill='%23d8ff6a' stroke='%234a2e12' stroke-width='1.3'/%3E%3Ccircle cx='7' cy='8' r='1.6' fill='%23c6ef4a'/%3E%3Ccircle cx='12' cy='5' r='1.6' fill='%23c6ef4a'/%3E%3Ccircle cx='14' cy='10' r='1.6' fill='%23c6ef4a'/%3E%3C/svg%3E")}
+.ico-lar{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%234a3a2a'%3E%3Ccircle cx='8' cy='6' r='3'/%3E%3Ccircle cx='10' cy='11' r='2.3'/%3E%3Ccircle cx='9' cy='15' r='1.6'/%3E%3C/svg%3E")}
+.ico-peb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2l6 8-6 8-6-8z' fill='%239fe8ff' stroke='%234a2e12' stroke-width='1.3'/%3E%3C/svg%3E")}
+.ico-rain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 11a4 4 0 0 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z' fill='%23c5cdd5' stroke='%234a2e12' stroke-width='1.3'/%3E%3Cpath d='M7 14l-1 3M11 14l-1 3M15 14l-1 3' stroke='%234fb8f0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ico-sun{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4.5' fill='%23ffd23a' stroke='%234a2e12' stroke-width='1.3'/%3E%3Cpath d='M10 1.5v2.5M10 16v2.5M1.5 10h2.5M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4' stroke='%23e9a412' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ico-trail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 16c4-1 4-6 8-6s5 4 8 3' fill='none' stroke='%23b9c9e6' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='8' r='3.5' fill='%23d98a5f' stroke='%234a2e12' stroke-width='1.2'/%3E%3C/svg%3E")}
+.ico-nest{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16a8 6 0 0 1-16 0z' fill='%23a8774f' stroke='%234a2e12' stroke-width='1.3'/%3E%3Cellipse cx='7' cy='9' rx='2' ry='2.5' fill='%239fd8ff'/%3E%3Cellipse cx='12' cy='8.5' rx='2' ry='2.5' fill='%23bfe6ff'/%3E%3C/svg%3E")}
+.ico-dig{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 8h18v11H1z' fill='%238a5f40'/%3E%3Cpath d='M3 15c3-4 5 1 8-2s4-2 6 0' fill='none' stroke='%232a1c12' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M1 8h18' stroke='%236fbf4f' stroke-width='2'/%3E%3C/svg%3E")}
+.ico-sense{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a2e12' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='2' fill='%23ffd23a'/%3E%3Cpath d='M6 6a5.5 5.5 0 0 0 0 8M14 6a5.5 5.5 0 0 1 0 8M3.5 3.5a9 9 0 0 0 0 13M16.5 3.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E")}
+.ico-carrot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 7l8 0-4 12z' fill='%23ff9a3c' stroke='%234a2e12' stroke-width='1.2'/%3E%3Cpath d='M10 7l-3-5M10 7l0-6M10 7l3-5' stroke='%235fb04f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ico-bun{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='7.5' cy='5' rx='1.8' ry='4.5' fill='%23f4ede4' stroke='%234a2e12' stroke-width='1.1'/%3E%3Cellipse cx='12.5' cy='5' rx='1.8' ry='4.5' fill='%23f4ede4' stroke='%234a2e12' stroke-width='1.1'/%3E%3Ccircle cx='10' cy='13' r='5.5' fill='%23f4ede4' stroke='%234a2e12' stroke-width='1.2'/%3E%3C/svg%3E")}
+.ico-acorn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='12.5' rx='4.5' ry='5.5' fill='%23b5763c' stroke='%234a2e12' stroke-width='1.2'/%3E%3Cpath d='M4.5 9a5.5 4 0 0 1 11 0z' fill='%236b4423' stroke='%234a2e12' stroke-width='1.2'/%3E%3Cpath d='M10 5V2.5' stroke='%234a2e12' stroke-width='1.4'/%3E%3C/svg%3E")}
+.bar.grow{width:130px}.bar.grow i{background:var(--leaf)}
+.depthrow{align-items:center}
+.depth{position:relative;width:16px;height:64px;border-radius:8px;background:linear-gradient(#7fcf5c 0 8%,#a8805a 8% 30%,#7a5236 30% 65%,#4a3020);flex:none}
+.depth b{position:absolute;left:-3px;right:-3px;top:24%;height:2px;background:rgba(255,255,255,.7)}
+.depth i{position:absolute;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ffb3c1;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:top .15s}
+.bar.life{width:120px}.bar.life i{background:linear-gradient(90deg,#ff9ccc,#9fb6ff)}
+.hex{width:12px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(74,46,18,.16);transition:background .2s}
+.hex.on{background:var(--honey)}
+.bar{width:104px;height:10px;border-radius:6px;background:rgba(74,46,18,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--water);border-radius:6px;transition:width .25s}
+.bar.low i{background:#f28a5b}
+#wk{font-weight:500;opacity:.8}
+#tr{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:8px;pointer-events:auto}
+.btn{border:0;border-radius:16px;background:var(--card);min-height:44px;min-width:44px;padding:0 10px;box-shadow:var(--sh);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn svg{width:20px;height:20px}
+#sw{padding:0 8px 0 6px}
+#sw .av{width:30px;height:30px}
+#compass{top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%}
+#compass .nd,#compass .hv{position:absolute;inset:0}
+#compass .nd b{position:absolute;left:50%;top:3px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#e0574a}
+#compass .hv span{position:absolute;left:50%;top:5px;width:12px;height:13px;margin-left:-6px;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+[data-c=rabbit] #compass .hv span{background:#f4ede4;clip-path:none;border-radius:50%;box-shadow:0 0 0 2px #ff9a3c}
+[data-c=squirrel] #compass .hv span{background:#b5763c;clip-path:none;border-radius:50% 50% 45% 45%}
+[data-c=mole] #compass .hv span{background:#ffd23a;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+[data-c=sparrow] #compass .hv span{background:#a8774f;clip-path:none;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+[data-c=snail] #compass .hv span{background:#d98a5f;clip-path:none;border-radius:50%}
+[data-c=fish] #compass .hv span{background:#9fe8ff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+[data-c=firefly] #compass .hv span{background:#c6ef4a;clip-path:none;border-radius:50%;box-shadow:0 0 6px #d8ff6a}
+[data-c=frog] #compass .hv span,[data-c=cat] #compass .hv span{background:#5fae5a;clip-path:none;border-radius:50%}
+#compass .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--ink)}
+@media (max-width:440px){#compass{top:calc(64px + env(safe-area-inset-top));left:auto;right:calc(12px + env(safe-area-inset-right));transform:none;width:46px;height:46px}}
+#toast{top:calc(232px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 16px;font-weight:600;font-size:15px;text-align:center;max-width:min(88vw,380px);transition:opacity .3s;opacity:0}
+#toast.show{opacity:1}
+#disc{top:calc(118px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) scale(.9);width:min(86vw,340px);padding:14px 18px;text-align:center;opacity:0;transition:opacity .35s,transform .35s}
+#disc.show{opacity:1;transform:translateX(-50%) scale(1)}
+#disc small{display:block;font-size:13px;font-weight:600;color:#b9761a}
+#disc h3{margin:2px 0 4px;font-size:24px;line-height:1.1}
+#disc p{margin:0;font-size:15px}
+#kbd{bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);white-space:nowrap}
+</style>
+<div id="load">Waking up the meadow…</div>
+
+<div id="stats" class="hud card"><div id="hud"></div></div>
+
+<div id="compass" class="hud card" aria-hidden="true"><div class="nd" id="cN"><b>N</b></div><div class="hv" id="cH"><span></span></div><div class="dot"></div></div>
+
+<div id="tr" class="hud hide">
+  <button class="btn" id="jbtn" aria-label="Journal"><svg viewBox="0 0 20 20" fill="none" stroke="#4a2e12" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h6a1 1 0 0 1 1 1v12a2 2 0 0 0-2-2H3zM17 4h-6a1 1 0 0 0-1 1v12a2 2 0 0 1 2-2h5z" fill="#fff1c9"/></svg><span id="jcount">0%</span></button>
+  <button class="btn" id="sw" aria-label="Switch creature"><span id="swi" class="av av-bee"></span><svg viewBox="0 0 20 20" fill="none" stroke="#4a2e12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg></button>
+</div>
+
+<div id="toast" class="hud card" role="status" aria-live="polite"></div>
+<div id="disc" class="hud card" role="status" aria-live="polite"><small id="dlabel"></small><h3 id="dname"></h3><p id="dtext"></p></div>
+<div id="kbd" class="hud"></div>
+
+<style>
+#joy{position:fixed;z-index:6;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.75);pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--honey);box-shadow:0 3px 0 #c98a14}
+[data-c=frog] #knob,[data-c=cat] #knob{background:var(--leaf);box-shadow:0 3px 0 #3f8f35}
+#hintL{left:calc(22px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:3px dashed rgba(255,255,255,.85);display:grid;place-items:center;text-align:center;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.35);padding:10px}
+.pad{right:calc(16px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.prow{display:flex;gap:10px;align-items:flex-end}
+.pad button{--bg:var(--card);border:0;border-radius:50%;background:var(--bg);box-shadow:var(--sh);display:grid;place-items:center;font-weight:700;font-size:15px;padding:0}
+.pad button.on{transform:translateY(2px);filter:brightness(.93)}
+.pad button.ring{--c:0%;background:conic-gradient(var(--leaf) var(--c),var(--card) 0)}
+.pad button.ring span{display:grid;place-items:center;width:78%;height:78%;border-radius:50%;background:var(--card)}
+.pad button svg{display:block}
+</style>
+<div id="joy" class="hide"><div id="knob"></div></div>
+<div id="hintL" class="hud hide">Drag here to move</div>
+<div id="pad" class="hud pad hide"></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(transparent 40%,rgba(74,46,18,.35))}
+.ov{touch-action:pan-y}
+.ov .card{width:min(100%,440px);padding:20px 20px 18px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.ov .card *{touch-action:pan-y}
+.ov h1{margin:0;font-size:44px;line-height:1.05;font-weight:700}
+.ov h1 span{color:#e9a412}
+.ov h2{margin:0 0 6px;font-size:30px;line-height:1.1}
+.ov h3{margin:14px 0 6px;font-size:18px}
+.ov p{margin:8px 0 12px;font-size:16px}
+#ctl{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+#ctl li{display:flex;gap:8px;align-items:baseline}
+#ctl li b{flex:none;width:92px;font-weight:600;color:#b9761a}
+.go{width:100%;min-height:54px;border:0;border-radius:18px;background:var(--honey);font-size:20px;font-weight:700;box-shadow:0 5px 0 #c98a14}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c98a14}
+#welcome{font-weight:600;color:#2f8a4a}
+.mid{align-items:center;background:rgba(74,46,18,.35)}
+.hbar{height:14px;border-radius:8px;background:rgba(74,46,18,.12);overflow:hidden;margin:4px 0 2px}
+.hbar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--honey));border-radius:8px;transition:width .4s}
+.htext{font-size:14px;font-weight:600}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(255,201,60,.18)}
+.plist li.no{background:rgba(74,46,18,.06)}
+.plist .ic{width:26px;height:30px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--honey)}
+.plist li.no .ic{background:rgba(74,46,18,.18)}
+.plist b{display:block;font-size:16px}
+.plist span{font-size:14px;opacity:.85}
+#cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0 14px}
+.cre{display:grid;justify-items:start;align-content:start;gap:3px;text-align:left;border:0;border-radius:16px;padding:10px 12px;background:#fff;box-shadow:var(--sh);font-size:14px}
+.cre .av{width:44px;height:44px}
+.cre b{font-size:19px}
+.cre small{font-size:13px;font-weight:600;color:#2f8a4a}
+.cre.cur{outline:3px solid var(--honey)}
+.cre.lock{opacity:.55;box-shadow:none;background:rgba(255,255,255,.6)}
+.cre.lock small{color:var(--ink)}
+.go.sec{background:#fff;box-shadow:var(--sh);font-size:17px;min-height:48px}
+.arcade-exit{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;margin-top:14px;}
+.arcade-exit:focus-visible{outline:3px solid #e9a412;outline-offset:2px;}
+.ov .go+.go,.ov .plist+.go{margin-top:14px}
+</style>
+<div id="start" class="ov">
+  <div class="card">
+    <h1>Meadow <span>Bee</span></h1>
+    <p>A sunny valley full of little lives. Start as the bee, then become the frog, the caterpillar, the firefly, the fish, the snail, the sparrow, the mole, the rabbit or the squirrel whenever you like. Every creature helps the meadow grow happier.</p>
+    <p id="welcome" class="hide"></p>
+    <ul id="ctl">
+      <li><b>Left thumb</b>Drag to move and steer</li>
+      <li><b>Right thumb</b>Each creature's own buttons</li>
+      <li><b>Leaf button</b>Switch creature, top right</li>
+    </ul>
+    <button class="go" id="go">Start buzzing</button>
+    <a data-arcade-exit href="../../index.html#arcade" class="go sec arcade-exit">← Back to Arcade</a>
+  </div>
+</div>
+
+<div id="cmenu" class="ov mid hide" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="card">
+    <h2 id="mtitle">Who will you be?</h2>
+    <div class="hbar"><i id="mhealth"></i></div><div class="htext" id="mhtext"></div>
+    <div id="cgrid"></div>
+    <button class="go" id="mclose">Keep playing</button>
+  </div>
+</div>
+
+<div id="journal" class="ov mid hide" role="dialog" aria-modal="true" aria-labelledby="jtitle">
+  <div class="card">
+    <h2 id="jtitle">Meadow journal</h2>
+    <div class="hbar"><i id="jhealth"></i></div><div class="htext" id="jhtext"></div>
+    <div class="tabs" role="tablist" aria-label="Journal pages">
+      <button role="tab" id="tb-goals" data-t="goals" aria-controls="t-goals" aria-selected="true">Goals</button>
+      <button role="tab" id="tb-places" data-t="places" aria-controls="t-places" aria-selected="false" tabindex="-1">Places</button>
+      <button role="tab" id="tb-friends" data-t="friends" aria-controls="t-friends" aria-selected="false" tabindex="-1">Friends</button>
+      <button role="tab" id="tb-settings" data-t="settings" aria-controls="t-settings" aria-selected="false" tabindex="-1">Settings</button>
+    </div>
+    <section id="t-goals" role="tabpanel" aria-labelledby="tb-goals"><div id="jgoals"></div></section>
+    <section id="t-places" role="tabpanel" aria-labelledby="tb-places" class="hide"><h3>Places · <span id="jpc"></span></h3><ul class="plist" id="jplaces"></ul></section>
+    <section id="t-friends" role="tabpanel" aria-labelledby="tb-friends" class="hide">
+      <p class="lead">Every creature helps another. <span id="jfc"></span></p>
+      <ul class="plist flist" id="jfriends"></ul>
+    </section>
+    <section id="t-settings" role="tabpanel" aria-labelledby="tb-settings" class="hide">
+      <h3>Sound</h3>
+      <button class="opt" id="o-sound" aria-pressed="true"><span>Sound effects</span><i></i></button>
+      <button class="opt" id="o-amb" aria-pressed="true"><span>Meadow ambience<small>Wind, water, birds and crickets</small></span><i></i></button>
+      <label class="opt vol"><span>Volume</span><input type="range" id="o-vol" min="0" max="100" step="5" aria-label="Volume"></label>
+      <h3>Graphics</h3>
+      <div class="seg" role="radiogroup" aria-label="Graphics quality">
+        <button role="radio" data-q="auto">Auto</button><button role="radio" data-q="high">Sharp</button><button role="radio" data-q="low">Light</button>
+      </div>
+      <p class="note" id="o-qnote"></p>
+      <h3>Comfort</h3>
+      <button class="opt" id="o-calm" aria-pressed="false"><span>Reduce motion<small>Cuts camera swoops, fewer puffs</small></span><i></i></button>
+      <button class="opt" id="o-big" aria-pressed="false"><span>Larger text</span><i></i></button>
+      <h3>Progress</h3>
+      <button class="go sec danger" id="o-reset">Start over</button>
+      <p class="note">Erases every goal, place and creature’s progress. Your settings stay.</p>
+    </section>
+    <button class="go" id="jclose">Back to the meadow</button>
+    <button class="go sec" id="mainMenu">Save &amp; main menu</button>
+    <p class="note">Goals, discoveries and creature progress are saved. Current position and temporary state reset.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/bee.js"></script>
+<script src="js/frog.js"></script>
+<script src="js/sparrow.js"></script>
+<script src="js/cat.js"></script>
+<script src="js/firefly.js"></script>
+<script src="js/fish.js"></script>
+<script src="js/snail.js"></script>
+<script src="js/mole.js"></script>
+<script src="js/rabbit.js"></script>
+<script src="js/squirrel.js"></script>
+<script src="js/ambience.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
