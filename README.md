@@ -38,4 +38,6 @@ Use Settings → Pages → Source: GitHub Actions. Pushes to main validate and p
 - **Carrier Strike:** single-player campaign and skirmish; local campaign stars and preferences (`cs-camp`, `cs-opt`).
 - **DiceDrop:** imported from [DiceDrop](https://github.com/digitaldaimyo/DiceDrop/tree/8ef2bf83c6c54a2af26c06f6609e9998ed6000bc), with campaign progress, personal level scores, Endless Climb and deterministic local Daily Challenge (`dicedrop.v1`). Only the runtime is imported, not its standalone deployment workflow or roadmap. The standalone repository remains unchanged.
 
+- **Waddle Rush:** three single-player cups, quick races, AI rivals, replays, and local trophy records (`waddleRushTrophies`) plus game-specific preferences. Pause or leave mid-race via the HUD or Esc/P; quitting abandons the active run but preserves completed trophies.
+
 No third-party license for game code is implied by this public repository.
