@@ -40,4 +40,6 @@ Use Settings → Pages → Source: GitHub Actions. Pushes to main validate and p
 
 - **Waddle Rush:** three single-player cups, quick races, AI rivals, replays, and local trophy records (`waddleRushTrophies`) plus game-specific preferences. Pause or leave mid-race via the HUD or Esc/P; quitting abandons the active run but preserves completed trophies.
 
+- **Meadow Bee:** ten playable creatures, a shared valley, journal goals and local progress (`meadowbee.v1`, `meadowbee.prefs`). Escape opens the journal; Save & main menu persists progress before returning to the title, where Back to Arcade is available. Runtime files and media are stored within the game folder.
+
 No third-party license for game code is implied by this public repository.

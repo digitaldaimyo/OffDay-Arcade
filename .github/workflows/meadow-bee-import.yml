@@ -1,0 +1,35 @@
+name: Import Meadow Bee bundle
+on:
+  push:
+    branches: [integration/meadow-bee]
+    paths: [meadow-bee-import.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: meadow-bee-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/integration/meadow-bee'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/import_meadow_bee.py
+      - run: for f in games/meadow-bee/js/*.js; do node --check "$f" || exit 1; done
+      - run: python tools/build.py
+      - name: Commit validated game and remove staging archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add games/meadow-bee
+          git rm meadow-bee-import.zip
+          git commit -m "Import Meadow Bee runtime and approved promotional media"
+          git push origin HEAD:integration/meadow-bee
