@@ -14,5 +14,12 @@
   "accent": "#ff5a4e",
   "entry": "index.html",
   "poster": "media/poster.webp",
-  "trailers": []
+  "trailers": [
+    {
+      "src": "media/trailer.mp4",
+      "title": "Eight Penguins. One Icy Rush.",
+      "orientation": "portrait",
+      "duration": 19
+    }
+  ]
 }
