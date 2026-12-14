@@ -1,0 +1,18 @@
+{
+  "title": "Waddle Rush",
+  "genre": "Racing",
+  "tagline": "Eight penguins. Three cups. One icy rush.",
+  "description": "Tuck, slide, waddle and swim against seven AI rivals. Race across glaciers, crystal caverns and fjords, perform aerial tricks, collect fish and power-ups, and chase trophies across three cups.",
+  "tags": [
+    "3D",
+    "Arcade racing",
+    "Cups",
+    "Touch",
+    "Keyboard"
+  ],
+  "status": "Playable",
+  "accent": "#ff5a4e",
+  "entry": "index.html",
+  "poster": "media/poster.webp",
+  "trailers": []
+}
