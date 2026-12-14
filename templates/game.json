@@ -1,0 +1,15 @@
+{
+  "title": "Game title",
+  "genre": "Puzzle",
+  "tagline": "Short hook.",
+  "description": "Describe the game.",
+  "tags": [
+    "Touch",
+    "Keyboard"
+  ],
+  "status": "Prototype",
+  "accent": "#ffbe60",
+  "entry": "index.html",
+  "poster": "media/poster.webp",
+  "trailers": []
+}

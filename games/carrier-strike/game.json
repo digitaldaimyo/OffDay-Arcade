@@ -1,0 +1,25 @@
+{
+  "title": "Carrier Strike",
+  "genre": "Action",
+  "tagline": "Launch into the fleet battle.",
+  "description": "Choose an interceptor, fighter or bomber, fight through campaign missions or skirmishes, and return to the fight from your surviving carriers.",
+  "tags": [
+    "Space combat",
+    "Campaign",
+    "3D",
+    "Touch",
+    "Keyboard"
+  ],
+  "status": "Playable",
+  "accent": "#67cfff",
+  "poster": "media/poster.webp",
+  "trailers": [
+    {
+      "src": "media/trailer.mp4",
+      "title": "Skirmish",
+      "orientation": "portrait",
+      "duration": 15
+    }
+  ],
+  "entry": "index.html"
+}

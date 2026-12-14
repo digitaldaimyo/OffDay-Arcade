@@ -1,0 +1,24 @@
+{
+  "title": "Baja Grand Prix",
+  "genre": "Racing",
+  "tagline": "Build your legend.",
+  "description": "Race rival trucks through desert circuits, earn prize money and tune your truck for tougher championships.",
+  "tags": [
+    "Career",
+    "3D",
+    "Touch",
+    "Keyboard"
+  ],
+  "status": "Playable",
+  "accent": "#ff8448",
+  "poster": "media/poster.webp",
+  "trailers": [
+    {
+      "src": "media/trailer.mp4",
+      "title": "Build Your Legend",
+      "orientation": "portrait",
+      "duration": 30
+    }
+  ],
+  "entry": "index.html"
+}
